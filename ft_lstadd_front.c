@@ -1,20 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isalpha.c                                       :+:      :+:    :+:   */
+/*   ft_lstadd_front.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: muhammek@student.42kocaeli.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 21:24:25 by muhammek          #+#    #+#             */
-/*   Updated: 2026/12/03 16:09:49 by muhammek         ###   ########.fr       */
+/*   Created: 2026/12/01 14:17:20 by muhammek          #+#    #+#             */
+/*   Updated: 2026/12/01 15:31:04 by muhammek         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_isalpha(int c)
+void    ft_lstadd_front(t_list **lst, t_list *new)
 {
-	if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
-		return (1);
-	return (0);
+    if (!lst || !new)
+        return ;
+    new->next = *lst;
+    *lst = new;
 }

@@ -1,20 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isascii.c                                       :+:      :+:    :+:   */
+/*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: muhammek@student.42kocaeli.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 21:44:30 by muhammek          #+#    #+#             */
-/*   Updated: 2026/12/03 18:06:08 by muhammek         ###   ########.fr       */
+/*   Created: 2026/12/02 14:09:13 by muhammek          #+#    #+#             */
+/*   Updated: 2026/12/02 14:48:42 by muhammek         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_isascii(int c)
+char    *ft_strjoin(char const *s1, char const *s2)
 {
-	if (c >= 0 && c <= 127)
-		return (1);
-	return (0);
+    size_t  s1len;
+    size_t  s2len;
+    char    *p;
+
+    if (!s1 || !s2)
+        return (NULL);
+    s1len = ft_strlen(s1);
+    s2len = ft_strlen(s2);
+    p = malloc(sizeof(char) * (s1len + s2len + 1));
+    if (!p)
+        return (NULL);
+    ft_strlcpy(p, s1, s1len + 1);
+    ft_strlcpy(p + s1len, s2, s2len + 1);
+    return (p);
 }

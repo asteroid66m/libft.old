@@ -1,20 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isdigit.c                                       :+:      :+:    :+:   */
+/*   ft_strchr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: muhammek@student.42kocaeli.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 21:28:34 by muhammek          #+#    #+#             */
-/*   Updated: 2026/12/03 16:11:12 by muhammek         ###   ########.fr       */
+/*   Created: 2026/11/29 23:56:29 by muhammek          #+#    #+#             */
+/*   Updated: 2026/12/01 13:24:20 by muhammek         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <libft.h>
+#include "libft.h"
 
-int	ft_isdigit(int c)
+char    *ft_strchr(const char *s, int c)
 {
-	if (c >= '0' && c <= '9')
-		return (1);
-	return (0);
+    unsigned char   w;
+    size_t  i;
+
+    w = c;
+    i = 0;
+    while (*(s + i) != '\0')
+    {
+        if (*(s + i) == w)
+            return ((char *)s + i);
+        i++;
+    }
+    if (*(s + i) == w)
+        return ((char *)s + i);
+    return (NULL);
 }

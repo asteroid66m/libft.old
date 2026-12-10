@@ -1,20 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_tolower.c                                       :+:      :+:    :+:   */
+/*   ft_lstlast.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: muhammek@student.42kocaeli.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 21:58:59 by muhammek          #+#    #+#             */
-/*   Updated: 2026/12/03 19:03:02 by muhammek         ###   ########.fr       */
+/*   Created: 2026/12/01 16:09:24 by muhammek          #+#    #+#             */
+/*   Updated: 2026/12/01 16:27:04 by muhammek         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_tolower(int c)
+t_list  *ft_lstlast(t_list *lst)
 {
-	if (c >= 'A' && c <= 'Z')
-		return (c + 32);
-	return (c);
+    if (!lst)
+        return (NULL);
+    while (lst->next != NULL)
+        lst = lst->next;
+    return (lst);
 }

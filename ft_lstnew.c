@@ -1,20 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_toupper.c                                       :+:      :+:    :+:   */
+/*   ft_lstnew.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: muhammek@student.42kocaeli.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 21:55:16 by muhammek          #+#    #+#             */
-/*   Updated: 2026/12/03 19:01:51 by muhammek         ###   ########.fr       */
+/*   Created: 2026/12/01 13:28:40 by muhammek          #+#    #+#             */
+/*   Updated: 2026/12/01 14:14:17 by muhammek         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_toupper(int c)
+t_list  *ft_lstnew(void *content)
 {
-	if (c >= 'a' && c <= 'z')
-		return (c - 32);
-	return (c);
+    t_list  *p;
+
+    p = malloc(sizeof(t_list));
+    if (!p)
+        return (NULL);
+    p->content = content;
+    p->next = NULL;
+    return (p);
 }
